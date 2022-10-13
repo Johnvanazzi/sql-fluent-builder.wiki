@@ -55,7 +55,7 @@ and there is no point in doing so whatsoever.
 ## More on Basic Statements
 So far we have just seen the SELECT statement and thus is worth seeing more on the remaining important SQL statements: INSERT, DELETE and UPDATE. We shall continue with INSERT. 
 
-Recall our `Students`table, if we want to write a simple insert we just have to use the query object along with the proper SQL clauses. To add a new student whose Name is Daniel and Id is 4 we can write:
+Recall our `Students` table, if we want to write a simple insert we just have to use the query object along with the proper SQL clauses. To add a new student whose Name is Daniel and whose Id is 4 we can write:
 ~~~c#
 var newRow = new object?[] { 4, "Daniel" };
 
@@ -67,6 +67,36 @@ By calling `ToSql()` we now get the following SQL string:
 INSERT INTO [Students] VALUES (4, 'Daniel')
 ~~~
 
-What about adding several rows at once or defining which rows goes to the statement? For that We have overloads for `Values` and `InsertInto` methods, respectively. We have overloads for basically anything you might need. The possibilities are covered in our [List of Possible Commands](List-of-Possible-Commands).
+What about adding several rows at once or defining which rows go to the statement? For that, we have overloads for the `Values` and `InsertInto` methods, respectively. We have overloads for basically anything you might need. The possibilities are covered in our [List of Possible Commands](List-of-Possible-Commands).
 
-The two remaining statements are a little more tricky than the previous. Delete and Update statements are potentially dangerous without a WHERE clause, unless you know what you are doing. Thus, we have added a new point of complexity due to the possibility of writing logical conditions whithin the WHERE clause. For that purpose we provide the `Condition` class which enables writing SQL logical conditions in a fluent manner.
+The two remaining statements are a little more tricky than the previous ones. Delete and Update statements are potentially dangerous without a WHERE clause unless you are certain of what you are doing. Therefore, we have a new point of complexity due to the possibility of writing logical conditions within the WHERE clause. For that purpose, we provide the `Condition` class which enables writing SQL logical conditions in a fluent manner.
+
+We will be giving a very simple example of how to use the `Condition` class here. Complex examples are carried over [Creating Logical Conditions](Creating-Logical-Conditions). 
+
+Let us proceed to the DELETE example. Imagine now that we want to remove our newly inserted student Daniel using his Id. Then we need simply to write
+~~~c#
+query.DeleteFrom("Students").Where(condition => condition.Equals("Id", 4));
+~~~
+
+which will yield the SQL string
+~~~sql
+DELETE FROM [Students] WHERE ([Id] = 4)
+~~~
+
+Observe that we used a Lambda expression in the `Where` method to create our condition. We could also have passed an instance of the condition class.
+
+Finally, for the UPDATE statement example, we can update the name of one of our students. We can change the name of student number 2 from Bob to Barbara, and its Id to 5. We accomplish this by
+~~~c#
+var newValues = new Dictionary<string, object?>
+{
+    {"Id", 5},
+    {"Name", "Barbara"}
+};
+
+query.Update("Students").Set(newValues).Where(condition => condition.Equals("Id", 2));
+~~~
+
+Upon calling the `ToSql` method, this yields
+~~~sql
+UPDATE [Students] SET [Id] = 5, [Name] = 'Barbara' WHERE ([Id] = 2)
+~~~
