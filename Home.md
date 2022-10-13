@@ -1,7 +1,9 @@
-Welcome to the dotnet-query-builder wiki!
+Welcome to the sql-fluent-builder wiki,
 
-Here you will find documentation on how to use the package and everything it can do.
+The purpose of this Wiki is to provide you 
 
-1. Basic Usage;
-2. Creating logical conditions;
-3. Complex Queries;
+## Table of Contents:
+1. [Basic Usage](Basic-Usage)
+2. [Creating logical conditions](Creating-Logical-Usage)
+3. [Complex Queries](Complex-Queries)
+4. [List of Possible Queries](List-of-Possible-Queries)
