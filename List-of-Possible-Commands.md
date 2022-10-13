@@ -1,0 +1,1 @@
+Here follows a list of all the most representative commands that will help you write complex queries. The intention of this list is to be a repository of the expected behaviour of the query class. Feel free to mix these examples whenever possible and allowed in order to get what you want.
