@@ -1,0 +1,1 @@
+Here you can check all the possibilities when creating a SQL condition to use in `WHERE`, `JOIN` and `HAVING` clauses.
