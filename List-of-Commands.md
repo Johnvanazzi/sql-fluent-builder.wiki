@@ -205,12 +205,40 @@ SQL string Output:
 INTO [table]
 ~~~
 
-### 6.2. With Table and External Database
+### 6.2. With Schema and Table
 
 Code Snippets:
 
 ~~~c#
-string result = new Query().Into("table", "externalDb").ToSql();
+string result = new Query().Into("schema", "table").ToSql();
+~~~
+
+SQL string Output:
+
+~~~sql
+INTO [schema].[table]
+~~~
+
+### 6.3. With Table and External Database
+
+Code Snippets:
+
+~~~c#
+string result = new Query().IntoIn("schema", "table", "externalDb").ToSql();
+~~~
+
+SQL string Output:
+
+~~~sql
+INTO [schema].[table] IN 'externalDb'
+~~~
+
+### 6.4. With Table and External Database
+
+Code Snippets:
+
+~~~c#
+string result = new Query().IntoIn("table", "externalDb").ToSql();
 ~~~
 
 SQL string Output:
