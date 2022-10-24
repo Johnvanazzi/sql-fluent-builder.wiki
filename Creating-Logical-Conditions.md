@@ -1,6 +1,6 @@
 Logical propositions are a fundamental mechanism in the SQL language for grouping and filtering data. In fact, SQL would lose most of its purpose without logical propositions. In this library, we have the `Condition` class to deal with logical propositions building. In the following, you can check all available methods and possibilities for creating SQL conditions to be used in `WHERE`, `JOIN` and `HAVING` clauses.
 
-# Baisc Usage
+# Basic Usage
 
 First of all, we need to create the `Condition` object. To do that you will need to import the `SqlFluentBuilder` namespace
 ~~~c#
