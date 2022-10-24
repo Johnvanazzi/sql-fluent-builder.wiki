@@ -27,7 +27,8 @@ where the `result` string is
 ([column] = 1)
 ~~~
 
-However, filtering data is not usually made using only one condition. In order to append more conditions to the builder we have to use the logical connectors `AND` and `OR`. These two are provided in the `Condition` class as well, but instead of methods, they are properties. Since they will never process any logic, just append things to the builder, there was no need to create methods for them. 
+## Logical Connectors
+Filtering data is not usually made using only one condition. In order to append more conditions to the builder we have to use the logical connectors `AND` and `OR`. These two are provided in the `Condition` class as well, but instead of methods, they are properties. Since they will never process any logic, just append things to the builder, there was no need to create methods for them. 
 
 For a simple example of the usage of connectors, we can rewrite the previous condition and add two other conditions like this:
 ~~~c#
