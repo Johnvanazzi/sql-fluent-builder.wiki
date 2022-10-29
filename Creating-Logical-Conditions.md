@@ -166,18 +166,7 @@ SQL string Output:
 ([column] IN (SELECT * FROM [table]))
 ~~~
 
-## 10. IS NULL Operator
-Code Snippet:
-~~~c#
-string sql = new Condition().IsNull("column").ToSql();
-~~~
-
-SQL string Output:
-~~~sql
-([column] IS NULL)
-~~~
-
-## 11. IS NOT NULL Operator
+## 10. IS NOT NULL Operator
 Code Snippet:
 ~~~c#
 string sql = new Condition().IsNull("column").ToSql();
@@ -188,18 +177,18 @@ SQL string Output:
 ([column] IS NOT NULL)
 ~~~
 
-## 12. Less than Operator
+## 11. IS NULL Operator
 Code Snippet:
 ~~~c#
-string sql = new Condition().Less("column", 0).ToSql();
+string sql = new Condition().IsNull("column").ToSql();
 ~~~
 
 SQL string Output:
 ~~~sql
-([column] < 0)
+([column] IS NULL)
 ~~~
 
-## 13. Less or Equal than Operator
+## 12. Less or Equal than Operator
 Code Snippet:
 ~~~c#
 string sql = new Condition().LessEqual("column", 0).ToSql();
@@ -208,6 +197,17 @@ string sql = new Condition().LessEqual("column", 0).ToSql();
 SQL string Output:
 ~~~sql
 ([column] <= 0)
+~~~
+
+## 13. Less than Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Less("column", 0).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] < 0)
 ~~~
 
 ## 14. LIKE Operator
