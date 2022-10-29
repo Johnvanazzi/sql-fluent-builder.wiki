@@ -42,4 +42,247 @@ Upon calling the `ToSql` method we get the SQL string
 
 Also, note that the class does not allow calling the logical connectors sequentially. That is, the class protects you from writing things like `condition.And.And` which clearly does not make sense.
 
-# List of Methods
+# List of Logical Conditions
+Most of the following methods accept values of type `object?`. 
+For simplicity, here we just use the default string `'value'` as a comparer value. 
+
+## 1. ALL Operator
+Code Snippet:
+~~~c#
+var subQuery = new Query().Select().From("table");
+string sql = new Condition().All("column", Comparer.Greater, subQuery).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] > ALL (SELECT * FROM [table]))
+~~~
+
+## 2. ANY Operator
+Code Snippet:
+~~~c#
+var subQuery = new Query().Select().From("table");
+string sql = new Condition().Any("column", Comparer.Greater, subQuery).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] > ANY (SELECT * FROM [table]))
+~~~
+
+## 3. BETWEEN Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Between("column", 0, 1).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] BETWEEN 0 AND 1)
+~~~
+
+## 4. Difference Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Differs("column", 'value').ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] != 'value')
+~~~
+
+## 5. Equality Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Equals("column", 'value').ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] = 'value')
+~~~
+
+## 6. EXISTS Operator
+Code Snippet:
+~~~c#
+var subquery = new Query().Select("column").From("Table");
+string sql = new Condition().Exists(subquery).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+(EXISTS = (SELECT [column] FROM [table]))
+~~~
+
+## 7. Greater than Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Greater("column", 0).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] > 0)
+~~~
+
+## 8. Greater or Equal than Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().GreaterEqual("column", 0).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] >= 0)
+~~~
+
+## 9. IN Operator
+### 9.1. With array of values
+Code Snippet:
+~~~c#
+string sql = new Condition().In("column", "value1", "value2", "value3").ToSql();
+~~~
+or
+~~~c#
+string[] values = {"value1", "value2", "value3"}
+string sql = new Condition().In("column", values).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] IN ('value1', 'value2', 'value3'))
+~~~
+
+### 9.2. With sub-query
+Code Snippet:
+~~~c#
+var subquery = new Query().Select().From("Table");
+string sql = new Condition().In("column", subquery).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] IN (SELECT * FROM [table]))
+~~~
+
+## 10. IS NULL Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().IsNull("column").ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] IS NULL)
+~~~
+
+## 11. IS NOT NULL Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().IsNull("column").ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] IS NOT NULL)
+~~~
+
+## 12. Less than Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Less("column", 0).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] < 0)
+~~~
+
+## 13. Less or Equal than Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().LessEqual("column", 0).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] <= 0)
+~~~
+
+## 14. LIKE Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Like("column", 'value').ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] LIKE "value")
+~~~
+
+## 15. Nested Conditions
+Code Snippet:
+~~~c#
+string sql = new Condition().Nested(subcondition => subcondition
+        .Greater("column", 0)
+        .And
+        .Less("column", 1)
+    ).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+(([column] > 0) AND ([column] < 1))
+~~~
+
+## 16. NOT BETWEEN Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().NotBetween("column", 0, 1).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] NOT BETWEEN 0 AND 1)
+~~~
+
+## 17. NOT IN Operator
+### 17.1. With Array of Values
+Code Snippet:
+~~~c#
+string sql = new Condition().NotIn("column", "value1", "value2", "value3").ToSql();
+~~~
+or
+~~~c#
+string[] values = {"value1", "value2", "value3"}
+string sql = new Condition().NotIn("column", values).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] NOT IN ('value1', 'value2', 'value3'))
+~~~
+
+### 17.2. With sub-query
+Code Snippet:
+~~~c#
+var subquery = new Query().Select().From("Table");
+string sql = new Condition().NotIn("column", subquery).ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] NOT IN (SELECT * FROM [table]))
+~~~
+
+## 18. LIKE Operator
+Code Snippet:
+~~~c#
+string sql = new Condition().Like("column", 'value').ToSql();
+~~~
+
+SQL string Output:
+~~~sql
+([column] LIKE 'value')
+~~~
